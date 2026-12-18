@@ -1,4 +1,4 @@
-"""Compare an observed PXRD peak list to one model by Bragg positions only."""
+"""Check PXRD Bragg positions or screen two profiles for a shared trace."""
 import argparse
 from bisect import bisect_left, bisect_right
 from collections import Counter
@@ -72,15 +72,61 @@ def compare(args):
     return out
 
 
+def profile(path):
+    x, y = [], []
+    with open(path, encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream, strict=True)
+        if next(rows, None) != ["two_theta_deg", "intensity"]:
+            raise ValueError(f"{path}: expected header two_theta_deg,intensity")
+        for row in rows:
+            if len(row) != 2:
+                raise ValueError(f"{path}:{rows.line_num}: expected two fields")
+            a, b = map(float, row)
+            if not (0 <= a <= 180 and math.isfinite(b)) or (x and a <= x[-1]):
+                raise ValueError(f"{path}:{rows.line_num}: bad angle, intensity or ordering")
+            x.append(a)
+            y.append(b)
+    if len(x) < 3 or max(y) == min(y):
+        raise ValueError(f"{path}: need at least three points and a nonconstant profile")
+    return x, y
+
+
+def check_profiles(first, second):
+    x, a = profile(first)
+    z, b = profile(second)
+    if x != z:
+        raise ValueError("different 2theta grids. Check the sources before resampling")
+    sa, sb = max(map(abs, a)), max(map(abs, b))
+    error = max(abs(i / sa - j / sb) for i, j in zip(a, b))
+    ratio = sb / sa
+    if not 0 < ratio < math.inf:
+        raise ValueError("intensity scale is outside numeric range")
+    return dict(points=len(x), range_deg=[x[0], x[-1]], identical=a == b,
+                max_abs_ratio_second_over_first=ratio,
+                max_normalized_difference=error, tolerance=1e-10,
+                possible_same_trace=error <= 1e-10)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("obs", help="peak list CSV: two_theta_deg (one unique position per row)")
-    parser.add_argument("calc", help="model CSV: label,d_A (unique labels, d in angstroms)")
-    parser.add_argument("--wavelength", required=True, type=float, nargs="+", help="wavelength(s) in angstroms")
-    parser.add_argument("--range", required=True, type=float, nargs=2, help="inclusive 2theta interval in degrees")
-    parser.add_argument("--tol", required=True, type=float, help="absolute 2theta tolerance in degrees")
+    parser.add_argument("obs", help="peak list CSV: two_theta_deg, or first profile")
+    parser.add_argument("--profiles", action="store_true",
+                        help="two CSV profiles: two_theta_deg,intensity. Check for positive rescaling only")
+    parser.add_argument("calc", help="model CSV: label,d_A (d in angstroms), or second profile")
+    parser.add_argument("--wavelength", type=float, nargs="+", help="wavelength(s) in angstroms")
+    parser.add_argument("--range", type=float, nargs=2, help="inclusive 2theta interval in degrees")
+    parser.add_argument("--tol", type=float, help="absolute 2theta tolerance in degrees")
     try:
-        result = compare(parser.parse_args())
+        args = parser.parse_args()
+        supplied = (args.wavelength, args.range, args.tol)
+        if args.profiles:
+            if any(v is not None for v in supplied):
+                raise ValueError("--profiles cannot be used with peak-matching options")
+            result = check_profiles(args.obs, args.calc)
+        else:
+            if any(v is None for v in supplied):
+                raise ValueError("peak mode requires --wavelength, --range and --tol")
+            result = compare(args)
     except (OSError, ValueError, csv.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, allow_nan=False))

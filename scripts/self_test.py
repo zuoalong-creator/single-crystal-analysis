@@ -96,6 +96,15 @@ class AuditTests(unittest.TestCase):
             return json.loads(result)
 
     def test_pxrd_overlap_and_sign(self):
+        header = "two_theta_deg,intensity\n"
+        a = header + "2,-1\n2.1,0\n2.2,5\n"
+        for tail, expect in (("4", True), ("4.01", False), ("-4", False)):
+            with self.subTest(last_intensity=tail):
+                b = header + "2,-0.8\n2.1,0\n2.2," + tail
+                result = json.loads(self.cli("pxrd_check", a, "--profiles", model=b))
+                self.assertIs(result["possible_same_trace"], expect)
+                self.assertFalse(result["identical"])
+        self.assertTrue(json.loads(self.cli("pxrd_check", a, "--profiles", model=a))["identical"])
         out = self.pxrd("8.84\n17.72\n21.0", "100,10\n200,5\n001,4.99\n110,7.0711", "1.5406")
         shifts = {m["label"]: m["delta_deg"] for m in out["matches"]}
         self.assertAlmostEqual(shifts["100"], 0.00425948)
@@ -118,6 +127,13 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(out["ambiguous_observed_deg"], [8.84])
 
     def test_pxrd_invalid(self):
+        header = "two_theta_deg,intensity\n"
+        a = header + "2,-1\n2.1,0\n2.2,5\n"
+        for invalid in ("2,-1\n2.1,0\n2.3,5", "2,1\n2,2\n3,3", "2,1\n3,1\n4,1",
+                        "2,0\n3,nan\n4,5", "2,0\n3,1"):
+            with self.subTest(profile=invalid):
+                self.cli("pxrd_check", a, "--profiles", reject=True, model=header + invalid)
+        self.cli("pxrd_check", a, "--profiles", "--tol", "0.1", reject=True, model=a)
         for obs, calc in (("nan", "a,1"), ("8\n8.0", "a,1"), ("8", "a,1\na,2"),
                           ("8", "a,"), ("8", "a,inf"), ("8", "a,0"), ("8,2", "a,1")):
             with self.subTest(obs=obs, calc=calc):
