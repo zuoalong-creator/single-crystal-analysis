@@ -1,4 +1,4 @@
 interface:
   display_name: "单晶结构解析 · SCXRD / 3D ED"
-  short_description: "单晶衍射数据诊断、多晶粒合并、结构求解、精修与证据核查"
-  default_prompt: "请用 $single-crystal-analysis 先核实单体结构、晶体生长和上网或装样过程，再评估衍射数据并区分实测证据与建模假设。"
+  short_description: "单晶衍射数据诊断、多晶粒合并、结构求解、精修与同批 PXRD 对照"
+  default_prompt: "请用 $single-crystal-analysis 核实单体、长晶和上网或装样过程，索取同批实测 PXRD，再评估单晶数据。分别说明晶粒结构和粉末相组成的证据。"
