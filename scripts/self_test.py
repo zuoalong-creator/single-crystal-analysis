@@ -1,4 +1,4 @@
-"""Run with Python 3.10+ to check both command-line tools on synthetic CSVs."""
+"""Run with Python 3.10+ to check the command-line tools on synthetic CSVs."""
 import csv
 import json
 import math
@@ -14,11 +14,15 @@ EDGE = "i,j,dx,dy,dz\n"
 
 
 class AuditTests(unittest.TestCase):
-    def cli(self, name, data, *options, reject=False):
+    def cli(self, name, data, *options, reject=False, model=None):
         script = Path(__file__).resolve().with_name(name + ".py")
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "input.csv"
             source.write_text(data, encoding="utf-8")
+            if model is not None:
+                calc = Path(tmp) / "model.csv"
+                calc.write_text(model, encoding="utf-8")
+                options = (str(calc), *options)
             result = subprocess.run([sys.executable, "-B", str(script), str(source), *options],
                                     cwd=tmp, capture_output=True, text=True, timeout=20)
         self.assertEqual(result.returncode, 2 if reject else 0, result.stderr)
@@ -83,6 +87,42 @@ class AuditTests(unittest.TestCase):
         for bad in ("A,B,1,0,0", "B,A,-1,0,0", "B,B,0,0,0", "A,B,0,0.5,0"):
             with self.subTest(row=bad):
                 self.cli("periodic_graph", EDGE + "A,B,1,0,0\n" + bad, reject=True)
+
+    def pxrd(self, peaks, model, *waves, reject=False):
+        result = self.cli("pxrd_check", "two_theta_deg\n" + peaks, "--wavelength", *waves,
+                          "--range", "3", "60", "--tol", "0.08", reject=reject,
+                          model="label,d_A\n" + model)
+        if not reject:
+            return json.loads(result)
+
+    def test_pxrd_overlap_and_sign(self):
+        out = self.pxrd("8.84\n17.72\n21.0", "100,10\n200,5\n001,4.99\n110,7.0711", "1.5406")
+        shifts = {m["label"]: m["delta_deg"] for m in out["matches"]}
+        self.assertAlmostEqual(shifts["100"], 0.00425948)
+        self.assertAlmostEqual(shifts["200"], -0.00456683)
+        self.assertAlmostEqual(shifts["001"], -0.04037388)
+        self.assertEqual(out["ambiguous_observed_deg"], [17.72])
+        self.assertEqual(out["unmatched_observed_deg"], [21.0])
+        self.assertEqual([p["label"] for p in out["unmatched_predictions"]], ["110"])
+
+    def test_pxrd_range_and_tolerance_edges(self):
+        out = self.pxrd("59.92\n60\n60.01", "a,1\nb,0.75\nc,0.4", "1")
+        self.assertEqual([m["observed_deg"] for m in out["matches"]], [59.92, 60.0])
+        self.assertEqual(out["outside_observed_deg"], [60.01])
+        for key, label in zip(("ambiguous", "outside", "unreachable"), "abc"):
+            self.assertEqual([p["label"] for p in out[key + "_predictions"]], [label])
+
+    def test_pxrd_wavelengths(self):
+        out = self.pxrd("8.84", "a,10", "1.5406", "1.5444")
+        self.assertEqual([m["wavelength_A"] for m in out["matches"]], [1.5406, 1.5444])
+        self.assertEqual(out["ambiguous_observed_deg"], [8.84])
+
+    def test_pxrd_invalid(self):
+        for obs, calc in (("nan", "a,1"), ("8\n8.0", "a,1"), ("8", "a,1\na,2"),
+                          ("8", "a,"), ("8", "a,inf"), ("8", "a,0"), ("8,2", "a,1")):
+            with self.subTest(obs=obs, calc=calc):
+                self.pxrd(obs, calc, "1", reject=True)
+        self.pxrd("8", "a,1", "1", "1.0", reject=True)
 
 
 if __name__ == "__main__":
