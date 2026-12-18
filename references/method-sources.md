@@ -1,18 +1,18 @@
 # 单晶解析方法与文献索引
 
-按问题选读。给样品写方法时，请只列实际使用的程序、实验和先验。引用某一算法的思路不等于运行了该算法。分壳复核、同族留出、不同原始数据处理的对照以及三个脚本的实现属于本技能的分析做法，不能归为某一篇文章的原始流程。
+按问题选读。给样品写方法时，请只列实际使用的程序、实验和先验。引用某一算法的思路不等于运行了该算法。分壳复核、同族留出、不同原始数据处理的对照以及配套脚本的实现属于本技能的分析做法，不能归为某一篇文章的原始流程。
 
 ## PXRD 对照、候选生成与位点复核
 
-这三项研究分别解决峰重叠、位点归属和坐标生成问题。具体操作及判定见[粉末对照与候选复核](pxrd-crosscheck.md)。技能包没有附带这三种程序、模型权重或数据库，峰位检查脚本只计算布拉格位置。
+下表将论文方法和技能增加的检查分开列出。具体操作见[粉末对照与候选复核](pxrd-crosscheck.md)。三种第三方程序、模型权重及数据库均需另行获取。
 
-| 文献和查阅位置 | 采用的思路 | 适用边界 |
-|---|---|---|
-| B. Cao 等，2026，[AI-Driven Structure Refinement of X-ray Diffraction](https://arxiv.org/abs/2602.16372)，[预印本 v2 图 1–2](https://arxiv.org/html/2602.16372v2) | WPEM 用晶胞和波长约束峰位，在全谱中处理反射重叠。比较多相解释、背景和残差。 | 按预印本标注。区分轮廓分解、更新晶胞和精修原子坐标。不同 Rwp 取点规则须单列。[程序说明](https://pypi.org/project/PyXplore/2026.10.16/)与[中文手册](https://bincao.work/PyWPEM/manual_zh.html)另查。 |
-| K. Zheng 等，JACS 148，20412–20421（2026），[CrystalX: High-Accuracy Crystal Structure Analysis Using Deep Learning](https://doi.org/10.1021/jacs.5c21832)，[作者公开稿第 6、10、12–13 页](https://arxiv.org/pdf/2410.13713v2)及[程序说明](https://github.com/InternScience/CrystalX) | 在单晶 X 射线初解后分开检查非氢元素及挂氢数，尝试只替换一处最不确定的归属，复查 checkCIF 未提示的错误。 | 论文的 X 射线结果不能外推为 ED 成功率。预测挂氢数不等于定位 H。无序仍需单独建模。 |
-| D. Yu、Z. Zhu、F. Leng、Y. Zhu，Nature Communications 17，3274（2026），[Equivariant diffusion solution for inorganic crystal structure determination from powder X-ray diffraction data](https://doi.org/10.1038/s41467-026-70035-9)，[原文 Methods 与图 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13066618/)，[论文代码存档](https://doi.org/10.5281/zenodo.17837824) | XRDsol 利用粉末谱、已知晶格和原胞计量，独立生成多份坐标后回算排序。保存竞争模型再用三维数据复核。 | 实测基准 ICDD-20 为原胞不超过 20 个原子的无机物。限制包括化学无序及复杂结构。不得以建模用的同一谱作独立验证。 |
+| 文献和查阅位置 | 原文方法 | 对单晶解析技能的贡献 | 适用边界 |
+|---|---|---|---|
+| B. Cao 等，2026，[AI-Driven Structure Refinement of X-ray Diffraction](https://arxiv.org/abs/2602.16372)，[预印本 v2 图 1–2](https://arxiv.org/html/2602.16372v2) | WPEM 用晶胞和波长约束峰位，通过期望最大化算法在全谱中分配重叠反射的贡献。 | **方法借鉴。** 比较不同背景、初值和候选相组合下的残差与峰群总强度。分峰结果不稳定时，按峰群报告。调胞后还要逐晶粒检查 ED 反射。 | [峰位脚本](../scripts/pxrd_check.py)可核对给定峰位和排查重复曲线，未实现 WPEM。拆峰值不能补入单晶 HKL。区分轮廓分解、调胞及坐标精修，注明 Rwp 取点规则。另见[程序说明](https://pypi.org/project/PyXplore/2026.10.16/)与[中文手册](https://bincao.work/PyWPEM/manual_zh.html)。 |
+| K. Zheng 等，JACS 148，20412–20421（2026），[CrystalX: High-Accuracy Crystal Structure Analysis Using Deep Learning](https://doi.org/10.1021/jacs.5c21832)，[作者公开稿第 6、10、12–13 页](https://arxiv.org/pdf/2410.13713v2)及[程序说明](https://github.com/InternScience/CrystalX) | CrystalX 对单晶 X 射线初解分别预测非氢元素类型与所连氢原子数。 | **可选脚本。** [全峰复核](../scripts/crystalx_review.py)保留可信初解的全部峰，只输出非氢元素建议。优先检查低置信度或被强制改标的位点。每次只改一处，用相同先验、反射和精修条件对比原解与人工方案，并检查键长及位移参数。 | 适用于峰位可靠的有序片段，不能代替定相或无序建模。挂氢数预测不能定位氢原子。论文的 X 射线结果不能外推为 ED 成功率。 |
+| D. Yu、Z. Zhu、F. Leng、Y. Zhu，Nature Communications 17，3274（2026），[Equivariant diffusion solution for inorganic crystal structure determination from powder X-ray diffraction data](https://doi.org/10.1038/s41467-026-70035-9)，[原文 Methods 与图 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13066618/)，[论文代码存档](https://doi.org/10.5281/zenodo.17837824) | XRDsol 用粉末谱、已知晶格和原胞计量引导扩散模型生成多组无机晶体坐标，再回算粉末谱排序。 | **方法借鉴。** 保留次选并检查多余峰、缺峰和短接触。技能另设换谱对照，固定晶胞、组成和随机种子，只换输入谱。若仍高分，应评估已知晶胞和组成对结果的影响。 | 实测基准 ICDD-20 为原胞不超过 20 个原子的无机物。复杂 COF、MOF 改用[片段搜索](weak-microed-cof-solving.md)，再逐晶粒复核三维反射。建模用谱不能再作独立验证。 |
 
-粉末精修另参考 L. B. McCusker 等，J. Appl. Cryst. 32，36–50（1999），[Rietveld refinement guidelines](https://doi.org/10.1107/S0021889898009856)。用于核查仪器、制样、背景、轮廓拟合、结构精修及模型评价。
+粉末精修另参考 L. B. McCusker 等，J. Appl. Cryst. 32，36–50（1999），[Rietveld refinement guidelines](https://doi.org/10.1107/S0021889898009856)。当峰位吻合而强度有偏差时，先查仪器、装样、背景、峰形和择优取向，保留实测、计算和差值曲线，再判断是否需要修改结构模型。
 
 ## 样品状态、数据还原和结构求解
 
