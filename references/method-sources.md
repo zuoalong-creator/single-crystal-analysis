@@ -1,0 +1,50 @@
+# 单晶解析方法与文献索引
+
+按问题选读。以下为公开文献及可借鉴的具体步骤。给样品写方法时，请只列实际使用的程序、实验和先验。引用某一算法的思路不等于运行了该算法。各向分壳复核、同族留出、不同原始数据处理的对照以及两个脚本的实现属于本技能的分析做法，不能归为某一篇文章的原始流程。
+
+## 样品状态、数据还原和结构求解
+
+| 文献 | 可借鉴的步骤和局限 |
+|---|---|
+| T. Sun 等，JACS 2019，[Atomic-Level Characterization of Dynamics of a 3D Covalent Organic Framework by Cryo-Electron Diffraction Tomography](https://doi.org/10.1021/jacs.9b04895) | COF-300 的不同状态及 cryo-EDT。取用 SI 的 CIF 时，核对具体晶型、客体与温度，常温和低温条目分开。 |
+| S. Ito 等，CrystEngComm 2021，[Structure determination of small molecule compounds by an electron diffractometer for 3D ED/MicroED](https://doi.org/10.1039/D1CE01172C) | 专用电子衍射仪的小分子采集与还原实例。具体命令、格式兼容性以安装版本为准。 |
+| J. Li 等，Nature Communications 2022，[Atomic-resolution structures from polycrystalline covalent organic frameworks with enhanced cryo-cRED](https://doi.org/10.1038/s41467-022-31524-9) | 对照制样及客体状态。先按晶格聚类，再按反射一致性筛选合并组。使用该原则不能声称自己做了低温采集或层次聚类。 |
+| Y. Xu 等，Nature Communications 2023，[Symmetry-breaking dynamics in a tautomeric 3D covalent organic framework](https://doi.org/10.1038/s41467-023-39998-x) | 客体移除、水合与对称性变化的实例。比较生长、换液、干燥和真空后的样品状态。不可据类比确定未知样品的互变异构。 |
+| T. Sun 等，Angewandte Chemie International Edition 2020，[Direct-Space Structure Determination of Covalent Organic Frameworks from 3D Electron Diffraction Data](https://doi.org/10.1002/anie.202009922) | 对 COF-300 用几何约束与遗传算法做直接空间求解。已知体系截断到约 3.78 Å 的案例不构成普适最低分辨率。 |
+| G. Zhou、T. Yang、Z. Huang，Communications Chemistry 2023，[Structure determination of a low-crystallinity covalent organic framework by three-dimensional electron diffraction](https://doi.org/10.1038/s42004-023-00915-4) | 低结晶度 Py-1P 的 3DED 与模拟退火，比较直接法、双空间和电荷翻转。可借鉴片段降维及几何复核。 |
+| J. Unge 等，Acta Crystallographica C 2025，[Standards for MicroED](https://doi.org/10.1107/S2053229625004875) | 结合分辨率、覆盖、统计与模型质量评价 MicroED。结合样品及数据质量解释限制。 |
+
+## 精修、验证和计算方法
+
+| 文献 | 适用边界 |
+|---|---|
+| G. M. Sheldrick，Acta Cryst. A 2008，[A short history of SHELX](https://doi.org/10.1107/S0108767307043930) 和 2015，[SHELXT – Integrated space-group and crystal-structure determination](https://doi.org/10.1107/S2053273314026370) | SHELXS/D 的方法背景及 SHELXT 的双空间求解。检查实际定相所用的散射模型和数据。 |
+| L. Palatinus、G. Chapuis，J. Appl. Cryst. 2007，[SUPERFLIP](https://doi.org/10.1107/S0021889807029238) | 电荷翻转求解，须另核查密度图和周期片段。 |
+| G. M. Sheldrick，Acta Cryst. C 2015，[Crystal structure refinement with SHELXL](https://doi.org/10.1107/S2053229614024218) | 精修、限制与外部结构因子贡献。使用 ABIN 接口不代表执行了 SQUEEZE，孔散射项也不能单独确定客体。 |
+| O. V. Dolomanov 等，J. Appl. Cryst. 2009，[OLEX2](https://doi.org/10.1107/S0021889808042726) 和 L. J. Bourhis 等，Acta Cryst. A 2015，[Olex2 dissected](https://doi.org/10.1107/S2053273314022207) | 区分 Olex2 界面、olex2.refine 引擎与外部 SHELXL。 |
+| A. L. Spek，Acta Cryst. E 2020，[checkCIF validation ALERTS: what they mean and how to respond](https://doi.org/10.1107/S2056989019016244) | 警报追因、复检与回应。 |
+| A. Cleverley、R. Beanland，IUCrJ 2023，[Modelling fine-sliced three dimensional electron diffraction data with dynamical Bloch-wave simulations](https://doi.org/10.1107/S2052252522011290) | 连续旋转、精细角度采样与多束强度模拟。 |
+| B. Mendis，Acta Cryst. A 2024，[Modelling dynamical 3D electron diffraction intensities. I. A scattering cluster algorithm](https://doi.org/10.1107/S2053273323010689) | 查阅多束方程与算法区别。自行对角化 Bloch 矩阵不等于实现文中的散射簇算法。 |
+| B. Colmey 等，Acta Cryst. A 2026，[The role of absorption in 3D electron diffraction dynamical structure refinement](https://doi.org/10.1107/S2053273326009459) | 解释忽略吸收的局限。引用讨论不代表实际做了吸收校正。 |
+| P. B. Klar 等，Nature Chemistry 2023，[Accurate structure models and absolute configuration determination using dynamical effects in continuous-rotation 3D electron diffraction data](https://doi.org/10.1038/s41557-023-01186-1) | 具备适当数据时的动力学精修和绝对构型检验。运动学 R 值或空间群标签无法替代。 |
+| L. Zoubritzky、F.-X. Coudert，SciPost Chemistry 2022，[CrystalNets.jl: Identification of Crystal Topologies](https://doi.org/10.21468/SciPostChem.1.2.005) | 周期图与拓扑识别。应另列所用[拓扑档案](https://github.com/Liozou/CrystalNetsArchive/releases/tag/V3)及版本。自带脚本只算连通维数和子格指数。 |
+
+## 结构对照与化学类比
+
+这些论文用于核对已知结构、几何或排查不合适的模板。取用坐标时另列 SI 表号、CIF 数据块或存档号、获得方式和具体变换。没有取得坐标时说明只参考了文字或图。
+
+| 文献 | 可查内容 |
+|---|---|
+| L. Yi 等，JACS 2025，[Moiré Patterns of Two-Dimensional Covalent Organic Framework Single Crystals Created by Superstacking](https://doi.org/10.1021/jacs.5c11049) | COF-400 堆积与不同状态的结构。对照 SI 各表、空间群设置及 CCDC 存档，勿由样品标签推断堆积。 |
+| H. L. Nguyen 等，JACS 2020，[A Porous Covalent Organic Framework with Voided Square Grid Topology for Atmospheric Water Harvesting](https://doi.org/10.1021/jacs.9b13094) | COF-432 的二维 mtf 模型。粉末衍射与计算建模来源，不能当作新样品单晶实测坐标。 |
+| H. L. Nguyen 等，JACS 2020，[3D Covalent Organic Frameworks Selectively Crystallized through Conformational Design](https://doi.org/10.1021/jacs.0c11064) | COF-790 的 fjh 对照。相同节点度数仍可能有不同连接臂和晶胞。 |
+| Y. Lan 等，Nature Communications 2018，[Materials genomics methods for high-throughput construction of COFs and targeted synthesis](https://doi.org/10.1038/s41467-018-07720-x) | ffc 网络与构筑单元。超胞必须有独立衍射支持。 |
+| J. Sun 等，Angewandte Chemie International Edition 2002，[QMOF-1 and QMOF-2](https://pubmed.ncbi.nlm.nih.gov/12458509/) 和 Y. Wu 等，J. Coord. Chem. 2009，[Microporous 3-D chiral metal-organic framework with a quartzlike topology based on an achiral building unit](https://doi.org/10.1080/00958970902902713) | 异烟酸锌石英型网络及不同结构描述。分开验证金属、周期连接、绝对结构与水合数。 |
+| V. Rep Kaulić 等，Croatica Chemica Acta 95，[Transition Metal-Mediated Hydrolysis of the Imine Bond in 2-Azomethine Benzothiazoles](https://doi.org/10.5562/cca3907) | 表 1 可作邻羟基席夫碱几何类比。受限键长不能反过来证明质子位置。 |
+
+另有 S. J. Lyle 的 [UC Berkeley 博士论文](https://escholarship.org/uc/item/8pt9n281)（2019，第 4 章），可追溯早期结构假说。学位论文与后续发表的模型应分别注明证据等级。
+
+## 选读与软件资料
+
+- [COF+](https://doi.org/10.1021/jacs.4c12757) 结合化学先验与粒子群优化。[CrystalX](https://doi.org/10.1021/jacs.5c21832) 涉及自动结构分析。实际运行前查训练域、限制和版本，保留常规对照。只读过文献时不写成采用过该程序。
+- 官方资料包括 [CrysAlisPro 合并](https://rigaku.com/products/crystallography/learning/cap-tip010)、[弱 ED 分辨率](https://rigaku.com/products/crystallography/learning/cap-tip020)、[Olex2 电子散射](https://www.olexsys.org/olex2/docs/tasks/refining-ed-structures/)、[SHELX](https://shelx.uni-goettingen.de/)、[checkCIF](https://checkcif.iucr.org/) 及 [CCDC](https://www.ccdc.cam.ac.uk/deposit/upload)。另见 Oxford Instruments 关于 [TEM 载网对 EDS 信号影响](https://nano.oxinst.com/library/past-blogss/tem-tips-and-tricks-sample-geometry) 的技术说明。此类资料与期刊论文分列。
