@@ -1,0 +1,7 @@
+dataset,h,k,l,d,I,Icalc,split,family
+demo,1,0,0,6.0,100,25,work,A
+demo,0,1,0,5.0,64,16,work,B
+demo,0,0,1,4.0,36,9,work,C
+demo,2,0,0,3.0,4,4,test,D
+demo,0,2,0,2.5,16,4,test,E
+demo,0,0,2,2.0,-1,0.25,test,F
