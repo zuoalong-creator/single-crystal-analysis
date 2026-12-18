@@ -55,4 +55,6 @@
 - [ed_shells.py](./scripts/ed_shells.py) 对整理好的反射表按分辨率分组，比较工作集和留出测试集。练习数据的工作集 R_amp 为 0，测试集为 0.5，可观察拟合和独立检验的区别。
 - [periodic_graph.py](./scripts/periodic_graph.py) 检查给定周期连边的连通维数和子格指数。连接关系要先由使用者核实，脚本不会自动命名拓扑或判定穿插。
 - [pxrd_check.py](./scripts/pxrd_check.py) 用波长和候选晶面间距对照已提取的粉末峰位。列出歧义、未匹配、超出范围及不可达项，不做自动寻峰、全谱精修或定量物相分析。参见[演练与输出解释](./references/pxrd-crosscheck.md)。
+- 两条粉末曲线可运行 `python -B scripts/pxrd_check.py A.csv B.csv --profiles` 查重复缩放。另有[可选 CrystalX 复核](./references/pxrd-crosscheck.md#可选的-crystalx-复核步骤)，需另装依赖和权重。它只建议元素归属，不自动精修。
+
 - 在包含 [SKILL.md](./SKILL.md) 的目录运行 `python -B scripts/self_test.py` 可执行 11 项自检。自检只验证工具在模拟输入上的行为。请参阅[弱 ED 求解流程](./references/weak-microed-cof-solving.md)和[证据核查说明](./references/ed-evidence.md)了解真实样品的判断依据。

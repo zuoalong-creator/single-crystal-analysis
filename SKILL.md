@@ -33,6 +33,9 @@ SCXRD 的第三项改问挑晶、保护、装样与温度。未知探针先问�
 
 - 首次使用、软件安装、准备样品文件或排查调用问题时，读 [中文使用说明](00_单晶解析中文使用说明.md)。同目录附有 Word 版。第四节的 [模拟强度表](assets/practice/intensity.csv) 和 [模拟层状网](assets/practice/layer.csv) 只供演练，不能作为真实观测或结构先验。
 - 处理 ED、弱衍射、多晶粒、对称性、骨架或文献迁移时，先读 [弱数据与框架求解](references/weak-microed-cof-solving.md)。
+- 在可信、有序的 SHELXT 初解中复核元素时，可按[可选的 CrystalX 复核步骤](references/pxrd-crosscheck.md#可选的-crystalx-复核步骤)运行 `scripts/crystalx_review.py`。先核元素先验，逐峰检查输入输出是否一一对应。保留同一先验的人工对照，用原始反射分别精修。弱 ED 缺骨架、严重无序或输入不符时跳过。
+- 收到多条粉末曲线，先查来源、横轴和重复缩放。对同网格全谱可用 `scripts/pxrd_check.py A.csv B.csv --profiles`。按完整对称操作和真实占位核对全胞计量，分裂位与特殊位分开处理。
+
 - 有 PXRD、需要判断整批代表性或考虑 WPEM、CrystalX、XRDsol 时，读 [粉末对照与候选复核](references/pxrd-crosscheck.md)。先区分实测谱和模拟谱。对提取的峰位与候选 d 表可用 `scripts/pxrd_check.py` 检查位置和重叠歧义。没有 PXRD 也继续单晶流程，并注明批量样品的相组成未核验。
 - 对比还原、检验模型、分辨局部取向与穿插时，再读 [反射和周期图复核](references/ed-evidence.md)。内含两个离线脚本的输入约定及解释。
 - 操作 CrysAlisPro、Proffit Merge、Finalizer、ABSPACK、GRAL 或追查帧损失前，读 [还原与合并](references/crysalispro-ed-workflow.md)。
