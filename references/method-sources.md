@@ -1,6 +1,18 @@
 # 单晶解析方法与文献索引
 
-按问题选读。以下为公开文献及可借鉴的具体步骤。给样品写方法时，请只列实际使用的程序、实验和先验。引用某一算法的思路不等于运行了该算法。各向分壳复核、同族留出、不同原始数据处理的对照以及两个脚本的实现属于本技能的分析做法，不能归为某一篇文章的原始流程。
+按问题选读。给样品写方法时，请只列实际使用的程序、实验和先验。引用某一算法的思路不等于运行了该算法。分壳复核、同族留出、不同原始数据处理的对照以及三个脚本的实现属于本技能的分析做法，不能归为某一篇文章的原始流程。
+
+## PXRD 对照、候选生成与位点复核
+
+这三项研究分别解决峰重叠、位点归属和坐标生成问题。具体操作及判定见[粉末对照与候选复核](pxrd-crosscheck.md)。技能包没有附带这三种程序、模型权重或数据库，峰位检查脚本只计算布拉格位置。
+
+| 文献和查阅位置 | 采用的思路 | 适用边界 |
+|---|---|---|
+| B. Cao 等，2026，[AI-Driven Structure Refinement of X-ray Diffraction](https://arxiv.org/abs/2602.16372)，[预印本 v2 图 1–2](https://arxiv.org/html/2602.16372v2) | WPEM 用晶胞和波长约束峰位，在全谱中处理反射重叠。比较多相解释、背景和残差。 | 按预印本标注。区分轮廓分解、更新晶胞和精修原子坐标。不同 Rwp 取点规则须单列。[程序说明](https://pypi.org/project/PyXplore/2026.10.16/)与[中文手册](https://bincao.work/PyWPEM/manual_zh.html)另查。 |
+| K. Zheng 等，JACS 148，20412–20421（2026），[CrystalX: High-Accuracy Crystal Structure Analysis Using Deep Learning](https://doi.org/10.1021/jacs.5c21832)，[作者公开稿第 6、10、12–13 页](https://arxiv.org/pdf/2410.13713v2)及[程序说明](https://github.com/InternScience/CrystalX) | 在单晶 X 射线初解后分开检查非氢元素及挂氢数，尝试只替换一处最不确定的归属，复查 checkCIF 未提示的错误。 | 论文的 X 射线结果不能外推为 ED 成功率。预测挂氢数不等于定位 H。无序仍需单独建模。 |
+| D. Yu、Z. Zhu、F. Leng、Y. Zhu，Nature Communications 17，3274（2026），[Equivariant diffusion solution for inorganic crystal structure determination from powder X-ray diffraction data](https://doi.org/10.1038/s41467-026-70035-9)，[原文 Methods 与图 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13066618/)，[论文代码存档](https://doi.org/10.5281/zenodo.17837824) | XRDsol 利用粉末谱、已知晶格和原胞计量，独立生成多份坐标后回算排序。保存竞争模型再用三维数据复核。 | 实测基准 ICDD-20 为原胞不超过 20 个原子的无机物。限制包括化学无序及复杂结构。不得以建模用的同一谱作独立验证。 |
+
+粉末精修另参考 L. B. McCusker 等，J. Appl. Cryst. 32，36–50（1999），[Rietveld refinement guidelines](https://doi.org/10.1107/S0021889898009856)。用于核查仪器、制样、背景、轮廓拟合、结构精修及模型评价。
 
 ## 样品状态、数据还原和结构求解
 
@@ -46,5 +58,5 @@
 
 ## 选读与软件资料
 
-- [COF+](https://doi.org/10.1021/jacs.4c12757) 结合化学先验与粒子群优化。[CrystalX](https://doi.org/10.1021/jacs.5c21832) 涉及自动结构分析。实际运行前查训练域、限制和版本，保留常规对照。只读过文献时不写成采用过该程序。
+- [COF+](https://doi.org/10.1021/jacs.4c12757) 结合化学先验与粒子群优化。实际运行前查适用域、限制和版本，保留常规对照。只读过文献时不写成采用过该程序。
 - 官方资料包括 [CrysAlisPro 合并](https://rigaku.com/products/crystallography/learning/cap-tip010)、[弱 ED 分辨率](https://rigaku.com/products/crystallography/learning/cap-tip020)、[Olex2 电子散射](https://www.olexsys.org/olex2/docs/tasks/refining-ed-structures/)、[SHELX](https://shelx.uni-goettingen.de/)、[checkCIF](https://checkcif.iucr.org/) 及 [CCDC](https://www.ccdc.cam.ac.uk/deposit/upload)。另见 Oxford Instruments 关于 [TEM 载网对 EDS 信号影响](https://nano.oxinst.com/library/past-blogss/tem-tips-and-tricks-sample-geometry) 的技术说明。此类资料与期刊论文分列。
