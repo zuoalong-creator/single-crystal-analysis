@@ -36,6 +36,7 @@
 | 不同制样状态能否直接比较 | [Sun 等，JACS，2019](https://doi.org/10.1021/jacs.9b04895) · [Xu 等，Nature Communications，2023](https://doi.org/10.1038/s41467-023-39998-x) | 比较温度和客体变化，分开记录晶体生长与测量时的状态。 |
 | 哪些晶粒可以合并 | [Li 等，Nature Communications，2022](https://doi.org/10.1038/s41467-022-31524-9) | 先比较晶格，再检查共同反射的一致性，保留分组前后的统计。 |
 | 弱数据能否利用单体结构 | [Sun 等，Angew. Chem. Int. Ed.，2020](https://doi.org/10.1002/anie.202009922) · [Zhou 等，Communications Chemistry，2023](https://doi.org/10.1038/s42004-023-00915-4) | 分别借鉴 COF-300 的直接空间几何约束和 Py-1P 的片段搜索思路。记录先验，检验替代模型。 |
+| 构筑单元能否放在这些位置，导出的原子数对吗 | [Mu 等，NextCrystal，CPL，2026](https://doi.org/10.1088/0256-307X/43/10/100802) | [预筛与核查](./references/wyckoff-check.md)借鉴多重性与固定位置不能重复分配的约束，改用于两类构筑单元的中心。另查 CIF 操作全集和占位。四面体节点不套用平面烯键条件。 |
 | 如何区分初解和精修 | [Sheldrick，SHELXT，2015](https://doi.org/10.1107/S2053273314026370) · [Sheldrick，SHELXL，2015](https://doi.org/10.1107/S2053229614024218) | 分开报告求解程序、精修引擎、散射模型和限制条件。 |
 | 初解中的元素归属可靠吗 | [Zheng 等，CrystalX，JACS，2026](https://doi.org/10.1021/jacs.5c21832) | **可选脚本**　对有序、可信的初解，保留全部峰，逐位[复核非氢元素](./scripts/crystalx_review.py)。保留原解，在相同成分先验、反射集和精修条件下与人工改标结果比较。 |
 | 重叠的粉末峰能否分开 | [Cao 等，WPEM，2026 预印本](https://arxiv.org/abs/2602.16372) | **方法借鉴**　用晶胞和波长核对峰位。改变背景和初值后，若各反射的强度分配不稳定，就按峰群报告。拆出的强度不能填入单晶 HKL。 |
@@ -44,7 +45,7 @@
 | 何时能讨论绝对构型 | [Klar 等，Nature Chemistry，2023](https://doi.org/10.1038/s41557-023-01186-1) | 先核对是否有支持动力学精修的数据和实际计算记录。单靠运动学拟合不能作此判断。 |
 | 如何报告可靠程度 | [Unge 等，Standards for MicroED，2025](https://doi.org/10.1107/S2053229625004875) · [Spek，checkCIF，2020](https://doi.org/10.1107/S2056989019016244) | 结合覆盖度、分辨率、模型质量和验证警报，列明仍未解决的问题。 |
 
-三篇 2026 年论文中，只有 CrystalX 配有可选的自编复核脚本。第三方程序和权重需另行获取。参与建模或筛选的粉末谱不能再作独立验证。
+CrystalX 可选用脚本复核元素。NextCrystal 仅借鉴计量约束，未运行其神经网络。第三方程序和权重需另行获取。参与建模或筛选的粉末谱不能再作独立验证。
 
 **结构对照另列。** 例如 [Yi 等的 COF-400](https://doi.org/10.1021/jacs.5c11049) 用于比较堆积，[Nguyen 等的 COF-432](https://doi.org/10.1021/jacs.9b13094) 提供粉末衍射与建模对照。使用文献坐标时，记录对应的补充材料、CIF 数据块或存档号，以及做过的变换。
 
@@ -57,4 +58,5 @@
 - [pxrd_check.py](./scripts/pxrd_check.py) 用波长和候选晶面间距对照已提取的粉末峰位。列出歧义、未匹配、超出范围及不可达项，不做自动寻峰、全谱精修或定量物相分析。参见[演练与输出解释](./references/pxrd-crosscheck.md)。
 - 两条粉末曲线可运行 `python -B scripts/pxrd_check.py A.csv B.csv --profiles` 查重复缩放。另有[可选 CrystalX 复核](./references/pxrd-crosscheck.md#可选的-crystalx-复核步骤)，需另装依赖和权重。它只建议元素归属，不自动精修。
 
+- [位置预筛与 CIF 计量核查](./references/wyckoff-check.md)可用 `python -B scripts/wyckoff_check.py plan --group 88 --counts 4 8` 试算。`cif` 模式需 Gemmi。另运行 `python -B scripts/test_wyckoff.py` 做 10 项专项测试，缺 Gemmi 时跳过其中 5 项。
 - 在包含 [SKILL.md](./SKILL.md) 的目录运行 `python -B scripts/self_test.py` 可执行 11 项自检。自检只验证工具在模拟输入上的行为。请参阅[弱 ED 求解流程](./references/weak-microed-cof-solving.md)和[证据核查说明](./references/ed-evidence.md)了解真实样品的判断依据。
