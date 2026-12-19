@@ -14,6 +14,12 @@
 
 粉末精修另参考 L. B. McCusker 等，J. Appl. Cryst. 32，36–50（1999），[Rietveld refinement guidelines](https://doi.org/10.1107/S0021889898009856)。当峰位吻合而强度有偏差时，先查仪器、装样、背景、峰形和择优取向，保留实测、计算和差值曲线，再判断是否需要修改结构模型。
 
+## 构筑单元位置与每胞计量
+
+Mu、He、Zhu、Yin，Chinese Physics Letters 43，100802（2026），[NextCrystal: A Symmetry-Driven Generative Framework for Crystal Structure Prediction](https://doi.org/10.1088/0256-307X/43/10/100802)，见[正式版式 (3) 与表 2](https://cpl.iphy.ac.cn/en/article/pdf/preview/10.1088/0256-307X/43/10/100802.pdf)和[作者代码](https://github.com/Mu-Jinming/NextCrystal/tree/773549e0fc64c2b7ff161e4b38de82cbcc5b9c06)。原文按元素计量约束 Wyckoff 分配，固定轨道不可重复使用。表 2 衡量给定组成后的结构匹配率，不能推算弱 ED 的定相率。
+
+**采用范围。** [自编工具](../scripts/wyckoff_check.py)把计数改用于两类有序满占构筑单元的中心。单取向共面烯键的几何限制、显式操作和 CIF 占位核查均由本技能另加。使用 COF‑300 和 COF‑400 的公开坐标作[对照](wyckoff-check.md)。未运行 NextCrystal 神经网络。发现冲突后须核对晶胞、原点、无序模型和精修记录。
+
 ## 样品状态、数据还原和结构求解
 
 | 文献 | 可借鉴的步骤和局限 |
