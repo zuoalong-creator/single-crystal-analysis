@@ -97,6 +97,8 @@ Inspect the actual Olex2 History entries and preserve inputs and logs separately
 
 ## 6. Disorder, restraints, and parameter control
 
+For changes to atom types, hydrogen placement, PART, DFIX, twinning or solvent, use the [paired refinement review](refinement-audit.md) and [comparison sheet](../assets/refinement-comparison.md). Recheck the complete dependent model after a rollback.
+
 A constraint fixes an exact relationship; a restraint adds weighted chemical information. Use the least restrictive instruction that stabilizes a data-supported model.
 
 - `PART` separates mutually exclusive disorder components. Each part plus the ordered framework must be chemically sensible.
@@ -140,7 +142,7 @@ Reflection omission policy:
 - Grow/pack the structure through symmetry before declaring a net or linkage complete. A visually crowded cell is not proof of interpenetration.
 - Demonstrate interpenetration through chemically valid periodic components and a consistent embedding. Cross-check with maps, individual crystals, PXRD, porosity, and literature only as supporting evidence.
 - Explicitly model identifiable guests at supported occupancy. For unresolved pores, solvent masking is a last resort and can erase or distort framework/guest density if applied too early.
-- Olex2 masking estimates missing cavity contributions. this is especially fragile when low-angle MicroED reflections are missing. Preserve an unmasked branch and report estimated void content.
+- Olex2 masking estimates missing cavity contributions. Low-angle gaps are especially problematic in MicroED. Preserve an unmasked branch and state the scattering model and limitations. Do not infer ED guest counts from X-ray mask electron totals.
 - An external complex structure-factor contribution via SHELXL ABIN is distinct from running a mask or SQUEEZE. Keep a matched no-contribution branch. Document its grid, origin, excluded region, scattering convention, fitted scale and linked FVAR. Transform phases consistently when shifting origins. Never translate an empirical pore term directly into guest identity, occupancy, electron count or a measured void volume.
 - Test mutually exclusive local structures separately. A coherent occupancy-weighted mean of complex F for an average Bragg structure differs from combining domain intensities under a twin model. Record which physical assumption is used. Inspect diffuse scattering where present. See [periodic connectivity and reflection checks](ed-evidence.md).
 

@@ -48,6 +48,8 @@ Open native experiments through their project or `.par` / `.xpar` files. For ext
 
 ## Integrate with PROFFIT and account for losses
 
+For profile changes, alternative orientations and disputed exclusions, see sections B–D of the [refinement review](refinement-audit.md). Keep reduction rejections separate from refinement omissions.
+
 Use `Data reduction with options` for changes to predictions, integration masks, frame selection during integration, profiles, background, profile rejection or an extension beyond the integrated resolution. Start in a separate branch to avoid stale intermediate files.
 
 - Compare 3D and 2D profile fitting where supported. Test standard averaging against smart/local background while checking that unmodeled domains do not contaminate the background estimate.
