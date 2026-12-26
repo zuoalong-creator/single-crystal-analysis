@@ -1,6 +1,6 @@
 ---
 name: single-crystal-analysis
-description: Solve, refine, compare and validate small-molecule, coordination, COF or MOF single-crystal structures from SCXRD or 3D electron diffraction (MicroED, 3DED, cRED). Cross-check these models against bulk PXRD. Use for 单晶解析、电子衍射、弱数据解结构、多晶粒合并、单晶与粉末衍射对照、空间群与穿插检验、精修和 CIF 审核, including CrysAlisPro, Olex2, SHELX, checkCIF and CCDC preparation. Distinguish experimental sites from model-assisted hypotheses.
+description: Solve, refine, compare and validate small-molecule, coordination, COF or MOF single-crystal structures from SCXRD or 3D electron diffraction (MicroED, 3DED, cRED). Cross-check these models against bulk PXRD. Use for 单晶解析、电子衍射、弱数据解结构、多晶粒合并、单晶与粉末衍射对照、空间群与穿插检验、精修前后比较、R1 降幅归因、无序与孪晶、氢与客体、CIF 审核, including CrysAlisPro, Olex2, SHELX, checkCIF and CCDC preparation. Distinguish experimental sites from model-assisted hypotheses.
 ---
 
 # 单晶结构解析与证据核查
@@ -50,6 +50,7 @@ SCXRD 的第三项改问挑晶、保护、装样与温度。未知探针先问�
 - 有 PXRD、需要判断整批代表性或考虑 WPEM、CrystalX、XRDsol 时，读 [粉末对照与候选复核](references/pxrd-crosscheck.md)。先区分实测谱和模拟谱。对提取的峰位与候选 d 表可用 `scripts/pxrd_check.py` 检查位置和重叠歧义。没有 PXRD 也继续单晶流程，并注明批量样品的相组成未核验。
 - 对比还原、检验模型、分辨局部取向与穿插时，再读 [反射和周期图复核](references/ed-evidence.md)。内含两个离线脚本的输入约定及解释。
 - 操作 CrysAlisPro、Proffit Merge、Finalizer、ABSPACK、GRAL 或追查帧损失前，读 [还原与合并](references/crysalispro-ed-workflow.md)。
+- 精修前后有改动、考虑分裂或孪晶、核查元素与氢、怀疑溶剂或准备回退时，按[精修复查指南](references/refinement-audit.md)的问题索引查对应章节。只有两份 CIF 或截图也可先定位疑点。
 - 操作 Olex2、SHELX，判断电子散射、无序、孪晶、孔内散射及动力学模型前，读 [求解与精修](references/olex2-15-microed-workflow.md)。菜单按实际版本核实。
 - 准备 CIF、FCF、checkCIF 或 CCDC 材料时读 [验证与交付](references/ccdc-checkcif.md)。解释来源、引用论文或选取结构先验时查 [方法与文献索引](references/method-sources.md)。
 
@@ -63,6 +64,14 @@ SCXRD 的第三项改问挑晶、保护、装样与温度。未知探针先问�
 6. **公平比较。** 以公共反射、相同尺度规则和可比参数预算复算，同时列出每套完整数据的覆盖和损失。合并模型固定后逐晶复核，必要时按等价族留出或用未参与建模的晶体预测检验。重复使用的晶体、定标、选模及参数调整如实披露。结构整体、局部位点、空间群和穿插分别判断。某一项得到支持不自动证明其余项。
 7. **逐步精修。** 检查实际参与的 HKL、指令及日志。使用与探针匹配的散射因子，记录解法与精修程序各自实际采用的设置。从低参数对照开始，逐项检验氢、无序、各向异性、消光、孪晶和客体。追踪 R1 强/全、强度判据、wR2、S、参数与限制数、最大 shift/s.u.、残差图和 ADP。用一次只改变一个因素的对照定位改善来源。
 8. **按证据交付。** 只报告已实际运行且有文件或日志支持的步骤。软件缺失时保留可执行输入和未运行项。上传未公开数据、联网验证或提交数据库前确认授权范围，分享技能不包含任何样品或授权。
+
+## 复查精修改动
+
+比较两轮结果时，从原文件填写[对照表](assets/refinement-comparison.md)的相关行。先说明保留、回退或暂不能区分的理由，再给能改变判断的下一项检查。不要让用户重复抄写文件中的数值。
+
+- **R1 变了。** 列出实际改动、各指标对应的反射数和强度判据。把还原筛除、精修 OMIT、权重、消光及结构改动分开。先保留全数据基线。单畴合并的同设置 LIST 4 可用 `scripts/fcf_overlap.py` 查索引和状态差异，再核实输入 HKL、观测值及 LST。不能把行数相同当作数据相同。
+- **总式相符但局部可疑。** 逐个独立分子或构象核对母原子、氢、连接、占位和差峰。分裂、改标或回退后重算差图及每胞组成。用 `scripts/refinement_audit.py formula` 查显示式 × Z，用 `dfix` 子命令找重复距离限制线索。另查坐标、实际指令及限制放松后的稳定性。
+- **疑有溶剂或孪晶。** 按证据保留简单模型。核对显式客体与掩膜是否重复、上次实际重算的模型和计量基准，或查晶畴矩阵、重叠及反射文件来源。不得用 X 射线掩膜电子数给 ED 定客体。若几何破坏、参数失稳或关键证据不足，保留失败记录并退回可复现分支或并列候选。
 
 ## 交付与结论
 

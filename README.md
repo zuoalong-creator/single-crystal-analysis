@@ -29,6 +29,14 @@
 
 不清楚的项目可以填“未知”。讨论结果时，请区分**实验直接支持的位点、借助已知片段提出的模型和仍待验证的解释**。几何合理或拟合变好，单独一项都不足以确认新结构。
 
+## 已经精修了两轮，怎样判断哪一版值得保留
+
+> $single-crystal-analysis 请比较 A、B 两个目录。B 的 R1 降了，但拆了一个基团，也调整过权重。请先列出两轮实际改动，核对反射、局部差峰、化学几何和新增参数。给我保留、回退或暂不能区分的理由。不要修改原件。
+
+尽量给出同轮的 INS、RES、HKL、LST、CIF、FCF 及依赖文件。只有部分资料也能先检查。见[中文说明第十三节](./00_单晶解析中文使用说明.md)、[按异常查找复查步骤](./references/refinement-audit.md)和[可复制的对照表](./assets/refinement-comparison.md)。
+
+这套检查吸收了 87 段教学视频（85 组编号）中的操作经验，含同一结构的重复演示。视频与样品文件不随包提供。它们帮助确定该检查什么，不能用来估算解结构成功率。
+
 ## 参考文献与方法来源
 
 下表按解析时要做的判断列出文献贡献。[完整文献索引](./references/method-sources.md)区分原文方法、技能中的操作和适用范围。[粉末对照与候选复核指南](./references/pxrd-crosscheck.md)给出具体检查步骤。
@@ -55,6 +63,8 @@ CrystalX 可选用脚本复核元素。NextCrystal 仅借鉴计量约束，未�
 
 ## 复核工具
 
+- [refinement_audit.py](./scripts/refinement_audit.py) 比较两份化学式乘 Z 后的每胞元素数，也能筛查简单 DFIX 中的重复距离。用 `python -B scripts/test_refinement_audit.py` 自检。
+- [fcf_overlap.py](./scripts/fcf_overlap.py) 核对两份同设置、单畴合并的 SHELXL LIST 4 输出。仅比较索引、状态和打印值，不给模型排名。见[适用条件与命令](./references/refinement-audit.md)。用 `python -B scripts/test_fcf_overlap.py` 自检，未安装 Gemmi 时跳过。
 - [ed_shells.py](./scripts/ed_shells.py) 对整理好的反射表按分辨率分组，比较工作集和留出测试集。练习数据的工作集 R_amp 为 0，测试集为 0.5，可观察拟合和独立检验的区别。
 - [periodic_graph.py](./scripts/periodic_graph.py) 检查给定周期连边的连通维数和子格指数。连接关系要先由使用者核实，脚本不会自动命名拓扑或判定穿插。
 - [pxrd_check.py](./scripts/pxrd_check.py) 用波长和候选晶面间距对照已提取的粉末峰位。列出歧义、未匹配、超出范围及不可达项，不做自动寻峰、全谱精修或定量物相分析。参见[演练与输出解释](./references/pxrd-crosscheck.md)。
