@@ -1,5 +1,9 @@
 # 单晶结构解析与证据核查
 
+**当前版本 v1.0.0** · [更新记录](./CHANGELOG.md) · [按版本下载](https://github.com/zuoalong-creator/single-crystal-analysis/releases)
+
+查看已安装的版本，打开技能目录中的 [VERSION](./VERSION)，或在对话里问 `$single-crystal-analysis 当前使用的是哪个版本？`。反馈问题时请附上这个版本号和相关软件的版本。
+
 面向第一次接触单晶衍射的实验人员，也适合复核已有模型。支持三维电子衍射（MicroED、3D ED、cRED）和单晶 X 射线衍射（SCXRD），适用于小分子、配合物、COF 和 MOF。
 
 **[中文使用说明](./00_单晶解析中文使用说明.md) · [Word 版](./00_单晶解析中文使用说明.docx) · [下载技能包](./single-crystal-analysis.zip) · [送样信息表](./assets/sample-intake.md) · [完整文献索引](./references/method-sources.md)**
@@ -41,7 +45,7 @@
 
 尽量给出同轮的 INS、RES、HKL、LST、CIF、FCF 及依赖文件。只有部分资料也能先检查。见[中文说明第十三节](./00_单晶解析中文使用说明.md)、[按异常查找复查步骤](./references/refinement-audit.md)和[可复制的对照表](./assets/refinement-comparison.md)。
 
-这套检查吸收了 87 段教学视频（85 组编号）中的操作经验，含同一结构的重复演示。视频与样品文件不随包提供。它们帮助确定该检查什么，不能用来估算解结构成功率。
+如果两轮使用的反射不同，先在共同反射上复查。若数据不足以区分模型，请保留两种解释，并说明补测什么最有帮助。
 
 ## 参考文献与方法来源
 

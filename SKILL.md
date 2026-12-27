@@ -1,9 +1,15 @@
 ---
 name: single-crystal-analysis
+metadata:
+  version: "1.0.0"
 description: Solve, refine, compare and validate small-molecule, coordination, COF or MOF single-crystal structures from SCXRD or 3D electron diffraction (MicroED, 3DED, cRED). Cross-check these models against bulk PXRD. Use for 单晶解析、电子衍射、弱数据解结构、多晶粒合并、单晶与粉末衍射对照、空间群与穿插检验、精修前后比较、R1 降幅归因、无序与孪晶、氢与客体、CIF 审核, including CrysAlisPro, Olex2, SHELX, checkCIF and CCDC preparation. Distinguish experimental sites from model-assisted hypotheses.
 ---
 
 # 单晶结构解析与证据核查
+
+**v1.0.0** · [更新记录](CHANGELOG.md)
+
+查询版本时读取本机技能目录的 [VERSION](VERSION)。在解析报告的复现信息中注明技能版本及实际运行的软件版本。若本机版本标记不一致，列出差异，不用仓库最新版代替。
 
 适用于小分子和周期框架的单晶 X 射线衍射及三维电子衍射。以用户的问题为终点。判断数据质量、比较还原、寻找骨架、解原子结构和准备入库需要不同证据。只有粉末图、示意图或坐标时，可评估假设，不能声称从单晶反射独立解出结构。沿用用户语言。
 
