@@ -42,6 +42,7 @@ SCXRD 的第三项改问挑晶、保护、装样与温度。未知探针先问�
 ## 先读哪一份
 
 - 首次使用、软件安装、准备样品文件或排查调用问题时，读 [中文使用说明](00_单晶解析中文使用说明.md)。同目录附有 Word 版。第四节的 [模拟强度表](assets/practice/intensity.csv) 和 [模拟层状网](assets/practice/layer.csv) 只供演练，不能作为真实观测或结构先验。
+- 分析 3D ED 跟踪帧、制样与标定、自动筛选、聚类合并、SHELX 读入或绝对构型时，查[采集与合并检查](references/ed-acquisition-merge.md)。逐晶列新增反射族与重复观测，分开报告晶粒间 CC(I) 和 CC½。试解前后核对 LATT、分辨率单位和日志中的实读条数。
 - 处理 ED、弱衍射、多晶粒、对称性、骨架或文献迁移时，先读 [弱数据与框架求解](references/weak-microed-cof-solving.md)。
 - 框架的构筑单元计数、特殊位置分配、CIF 回算或导出占位存疑时，读[位置预筛与计量核查](references/wyckoff-check.md)。建模前可按常规胞核对两类有序满占中心。四面体节点禁用平面烯键条件。回算前查操作全集、原点、每胞计量及特殊位置权重。只标出冲突，不自动改占位、排除空间群或据此宣称定相成功。
 - 在可信、有序的 SHELXT 初解中复核元素时，可按[可选的 CrystalX 复核步骤](references/pxrd-crosscheck.md#可选的-crystalx-复核步骤)运行 `scripts/crystalx_review.py`。先核元素先验，逐峰检查输入输出是否一一对应。保留同一先验的人工对照，用原始反射分别精修。弱 ED 缺骨架、严重无序或输入不符时跳过。
