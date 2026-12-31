@@ -2,6 +2,16 @@
 
 按问题选读。给样品写方法时，请只列实际使用的程序、实验和先验。引用某一算法的思路不等于运行了该算法。分壳复核、同族留出、不同原始数据处理的对照以及配套脚本的实现属于本技能的分析做法，不能归为某一篇文章的原始流程。
 
+## 反射判别和空间分辨衍射
+
+[异常位点与判别反射](model-diagnostics.md)中的参数分组、反射族分组规则和阈值敏感性检查是本技能的实现。下列论文提供方法背景。
+
+| 公开资料 | 适用范围 |
+|---|---|
+| [Sheldrick，2015，Crystal structure refinement with SHELXL](https://doi.org/10.1107/S2053229614024218) | 理解精修模型、无序及约束。位点提示仍需核对最终日志、差图和化学几何。 |
+| [Ophus 等，2022，Automated Crystal Orientation Mapping in py4DSTEM](https://doi.org/10.1017/S1431927622000101) | 用扫描衍射和候选模板判别取向，检查多晶粒叠加与匹配歧义。 |
+| [Gholam 等，2026，A 4D-STEM Tomographic Framework Assisted by Object Tracking for Nanoparticle Structure Determination](https://doi.org/10.1002/smtd.71095) | 用倾转序列跟踪和分割纳米颗粒，提取逐粒 3D ED。材料、剂量和步长需重新评估。 |
+
 ## 精修复查与方法依据
 
 [精修复查指南](refinement-audit.md)按异常现象列出检查步骤。[对照表](../assets/refinement-comparison.md)用于记录两轮精修的输入、模型改动和判断依据。模拟练习只检验工具在给定输入下的行为，不能据此估计真实样品的解析成功率。
