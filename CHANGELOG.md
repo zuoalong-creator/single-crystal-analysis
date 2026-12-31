@@ -2,6 +2,12 @@
 
 在本机打开 [VERSION](VERSION) 查看已安装的版本。在 [GitHub Releases](https://github.com/zuoalong-creator/single-crystal-analysis/releases) 按标签查找对应的说明和下载包。版本号依次表示主版本、次版本和修订号，分别用于不兼容变更、兼容的新功能及修复或文档更正。
 
+## v1.1.0 · 2026-12-31
+
+- 新增 [分裂提示检查](scripts/split_audit.py)，对照 SHELXL 日志和位移参数，提示可能由共享参数引起的成组警告。
+- 新增 [判别反射检查](scripts/reflection_contrast.py)，用候选预测划分反射族、定标并比较残差。增加缺测、理论零和合成案例测试。
+- 补充[无序、孪晶与 4D-STEM 复查方法](references/model-diagnostics.md)。中文手册第十四节说明怎样准备输入和运行自检。
+
 ## v1.0.0 · 2026-12-27
 
 这是首个带版本号的发布版。此前的版本未编号，复核旧项目时请保留当时的安装包或提交编号。

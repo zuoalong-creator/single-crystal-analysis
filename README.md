@@ -1,6 +1,6 @@
 # 单晶结构解析与证据核查
 
-**当前版本 v1.0.0** · [更新记录](./CHANGELOG.md) · [按版本下载](https://github.com/zuoalong-creator/single-crystal-analysis/releases)
+**当前版本 v1.1.0** · [更新记录](./CHANGELOG.md) · [按版本下载](https://github.com/zuoalong-creator/single-crystal-analysis/releases)
 
 查看已安装的版本，打开技能目录中的 [VERSION](./VERSION)，或在对话里问 `$single-crystal-analysis 当前使用的是哪个版本？`。反馈问题时请附上这个版本号和相关软件的版本。
 
@@ -72,6 +72,12 @@ CrystalX 可选用脚本复核元素。NextCrystal 仅借鉴计量约束，未�
 **结构对照另列。** 例如 [Yi 等的 COF-400](https://doi.org/10.1021/jacs.5c11049) 用于比较堆积，[Nguyen 等的 COF-432](https://doi.org/10.1021/jacs.9b13094) 提供粉末衍射与建模对照。使用文献坐标时，记录对应的补充材料、CIF 数据块或存档号，以及做过的变换。
 
 **论文写作时按实际工作引用。** 借鉴搜索思路不代表运行过遗传算法或模拟退火。报告中分别写清使用的程序及版本、采用的结构先验和实际执行的验证。完整索引还将拓扑、计算方法、扩展阅读与软件资料分开列出。
+
+## 分裂提示和判别反射
+
+> $single-crystal-analysis 请核对同轮 LST 和 RES。分裂提示是否集中在共用位移参数的原子上？两个候选在哪些反射上的预测差别最大？请单列两者都解释不好的反射。
+
+参见[中文说明第十四节](./00_单晶解析中文使用说明.md)和[工具示例](./references/model-diagnostics.md)。有 4D-STEM 时可另外核对取向、叠晶、剂量与倾转记录。包内没有扫描重建程序。
 
 ## 复核工具
 

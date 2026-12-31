@@ -1,13 +1,13 @@
 ---
 name: single-crystal-analysis
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 description: Solve, refine, compare and validate small-molecule, coordination, COF or MOF single-crystal structures from SCXRD or 3D electron diffraction (MicroED, 3DED, cRED). Cross-check these models against bulk PXRD. Use for 单晶解析、电子衍射、弱数据解结构、多晶粒合并、单晶与粉末衍射对照、空间群与穿插检验、精修前后比较、R1 降幅归因、无序与孪晶、氢与客体、CIF 审核, including CrysAlisPro, Olex2, SHELX, checkCIF and CCDC preparation. Distinguish experimental sites from model-assisted hypotheses.
 ---
 
 # 单晶结构解析与证据核查
 
-**v1.0.0** · [更新记录](CHANGELOG.md)
+**v1.1.0** · [更新记录](CHANGELOG.md)
 
 查询版本时读取本机技能目录的 [VERSION](VERSION)。在解析报告的复现信息中注明技能版本及实际运行的软件版本。若本机版本标记不一致，列出差异，不用仓库最新版代替。
 
@@ -46,6 +46,8 @@ SCXRD 的第三项改问挑晶、保护、装样与温度。未知探针先问�
 为长任务写清晶粒和候选范围、比较依据、交付物与停止条件。完成约定比较或用尽可区分候选的现有证据后，交付对照表、失败记录和证据缺口。证据不足时明确写“未解”。不要把“必须解出”或“R1 必须降到某值”作为唯一终点。
 
 ## 先读哪一份
+
+- 有分裂警告、疑似多畴、堆积或低对称候选、需要判别反射或有 4D-STEM 时，先读[异常位点与判别反射](references/model-diagnostics.md)。用 `scripts/split_audit.py` 对照同轮 LST 和 RES。先排查共享位移参数，再提出局部无序候选。用 `scripts/reflection_contrast.py` 将参照族与判别族分开，另列所有模型共同失配处。保留原有全表结果和限制放松对照，不能用诊断子集替代完整数据。扫描位置、倾转数据和普通 ED 的证据分开报告。
 
 - 首次使用、软件安装、准备样品文件或排查调用问题时，读 [中文使用说明](00_单晶解析中文使用说明.md)。同目录附有 Word 版。第四节的 [模拟强度表](assets/practice/intensity.csv) 和 [模拟层状网](assets/practice/layer.csv) 只供演练，不能作为真实观测或结构先验。
 - 分析 3D ED 跟踪帧、制样与标定、自动筛选、聚类合并、SHELX 读入或绝对构型时，查[采集与合并检查](references/ed-acquisition-merge.md)。逐晶列新增反射族与重复观测，分开报告晶粒间 CC(I) 和 CC½。试解前后核对 LATT、分辨率单位和日志中的实读条数。
